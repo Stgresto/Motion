@@ -37,7 +37,7 @@ window.Sync=(function(){
     const ev=await sb.from('planner_events').select('*'); if(ev.error) throw ev.error;
     const st=await sb.from('motion_state').select('data').maybeSingle(); if(st.error) throw st.error;
     S.events=ev.data.map(fromRow); lastIds=new Set(S.events.map(e=>e.id));
-    if(st.data&&st.data.data){ const d=st.data.data; S.user=d.user||S.user; S.sessions=d.sessions||[]; S.completions=d.completions||[]; S.players=d.players||[]; }
+    if(st.data&&st.data.data){ const d=st.data.data; S.user=d.user||S.user; S.sessions=d.sessions||[]; S.completions=d.completions||[]; S.players=d.players||[]; S.dailies=d.dailies||[]; S.proofs=d.proofs||[]; }
     try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
   }
   function push(){ if(!sb||!user) return; clearTimeout(timer); timer=setTimeout(flush,600); }
@@ -47,7 +47,7 @@ window.Sync=(function(){
     if(S.events.length){ const r=await sb.from('planner_events').upsert(S.events.map(e=>toRow(e,user.id))); if(r.error) console.warn(r.error); }
     if(removed.length){ const r=await sb.from('planner_events').delete().in('id',removed); if(r.error) console.warn(r.error); }
     lastIds=ids;
-    const r2=await sb.from('motion_state').upsert({user_id:user.id,data:{user:S.user,sessions:S.sessions,completions:S.completions,players:S.players},updated_at:new Date().toISOString()}); if(r2.error) console.warn(r2.error);
+    const r2=await sb.from('motion_state').upsert({user_id:user.id,data:{user:S.user,sessions:S.sessions,completions:S.completions,players:S.players,dailies:S.dailies||[],proofs:S.proofs||[]},updated_at:new Date().toISOString()}); if(r2.error) console.warn(r2.error);
   }
   return {
     init, push, get enabled(){return enabled}, get user(){return user}, get ready(){return ready}, get failed(){return failed},

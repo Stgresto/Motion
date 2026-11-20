@@ -292,13 +292,38 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 .gm-nf input,.gm-nf select,.gm-form select{padding:10px 12px;border-radius:10px;border:1px solid var(--hair,rgba(0,0,0,.2));background:transparent;color:inherit;font:inherit;min-width:0}
 .gm-row{display:flex;gap:8px;flex-wrap:wrap}.gm-row input{flex:1;min-width:160px}
 .gm-msg{font-size:.85rem;min-height:1.2em;margin:6px 0}
+/* ---------- Utmaningar, poängskala, bilder ---------- */
+.gm-dl{list-style:none;margin:8px 0 12px;padding:0;display:grid;gap:10px}
+.gm-dl li{display:flex;align-items:center;gap:12px}
+.gm-dl li>div{flex:1;min-width:0}.gm-dl b{display:block;font-weight:600;font-size:.95rem}.gm-dl small{display:block;opacity:.7;font-size:.8rem}
+.gm-dl li.done .gm-ck{background:var(--gold);color:#171A18}.gm-dl li.soon,.gm-dl li.missed{opacity:.55}
+.gm-th{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;background:rgba(0,0,0,.08)}
+.gm-nopic{font-size:.7rem;opacity:.6}
+.gm-pick{display:inline-flex;margin:12px 0;cursor:pointer}
+.gm-prev{margin:8px 0}.gm-prev img{max-width:100%;max-height:260px;border-radius:14px;display:block}
+.gm-note{font-size:.78rem;opacity:.7;line-height:1.5;margin:10px 0}
+.gm-scale{position:relative;margin:14px 0 22px}
+.gm-track{position:relative;height:10px;border-radius:99px;background:rgba(0,0,0,.08)}
+.gm-track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--gold)}
+.gm-track em{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;border:3px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.gm-scale ul{list-style:none;margin:0;padding:0;position:relative;height:44px}
+.gm-scale li{position:absolute;top:6px;transform:translateX(-50%);text-align:center;font-size:.68rem;opacity:.45;line-height:1.25}
+.gm-scale li.on{opacity:1}.gm-scale li b{display:block;font-size:.8rem}.gm-scale li span{display:block}
+.gm-scale li:first-child{transform:none;text-align:left}.gm-scale li:last-child{transform:translateX(-100%);text-align:right}
+.gm-scale small{display:block;margin-top:2px;opacity:.7}
+@media(max-width:520px){.gm-scale li span{display:none}}
+.gm-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px;margin-top:6px}
+.gm-bars div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px;font-size:.7rem}
+.gm-bars i{display:block;width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:rgba(0,0,0,.14)}
+.gm-bars .t i{background:var(--gold)}.gm-bars b{font-weight:600;font-size:.68rem;opacity:.8;min-height:1em}.gm-bars span{opacity:.6}
+.gm-lb li{position:relative;overflow:hidden}.gm-lb li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w,0%);background:rgba(198,164,91,.2);z-index:0}
+.gm-lb li>*{position:relative;z-index:1}
+.gm-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:10px 0}
+.gm-gal figure{margin:0}.gm-gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:rgba(0,0,0,.08);display:block}
+.gm-gal figcaption{font-size:.68rem;opacity:.7;margin-top:4px;line-height:1.3}
+
 /* ---------- AI ---------- */
-.ai{max-width:780px;margin:0 auto;display:flex;flex-direction:column;min-height:calc(100svh - 200px)}
-.ai-head{text-align:center;padding:12px 0 8px}
-.ai-head img{width:40px;height:40px;margin:0 auto 14px;animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{transform:rotate(25deg) scale(1.04)}}
-.ai-head h1{font-size:.85rem;letter-spacing:.24em;font-weight:700}
-.ai-head p{color:var(--muted);margin-top:4px}
 .thread{flex:1;padding:28px 0 20px;display:flex;flex-direction:column;gap:22px}
 .msg{max-width:100%;animation:fadein .35s var(--ease)}
 .msg.me{align-self:flex-end;background:var(--warm);padding:12px 18px;border-radius:0;max-width:80%}
@@ -645,11 +670,6 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 .no-think.sm span{font-size:.7rem;padding:5px 9px}
 .next .time{margin-top:16px}
 .next .eyebrow{display:flex;align-items:center}
-.ai-nudge{margin-top:20px;padding:18px 22px;display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:center}
-.ai-nudge img{width:30px;height:30px}
-.ai-nudge b{display:block;font-weight:600}
-.ai-nudge span{color:var(--muted);font-size:.93rem}
-@media(max-width:560px){.ai-nudge{grid-template-columns:30px 1fr}.ai-nudge .btn{grid-column:1/-1}}
 .tl .dot img{width:14px;height:14px;position:absolute;inset:-2px}
 .tl li.motion .dot{background:transparent;box-shadow:none}
 .tl li.motion .lbl{color:var(--gold-ink)}
@@ -661,9 +681,6 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 .p-title h1{font-size:clamp(1.8rem,3.2vw,2.5rem);font-weight:600;letter-spacing:-.025em;line-height:1.1;margin-top:2px}
 .p-ctl{grid-area:c;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .p-act{grid-area:a;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.btn-ai{background:var(--motion-surface-dark);color:#FAF8F3;gap:8px}
-.btn-ai:hover{background:#26251f}
-.btn-ai .sym-xs{width:16px;height:16px;margin:0}
 .seg.sm{display:inline-grid;grid-template-columns:1fr 1fr;width:auto;margin-right:8px;border:1px solid var(--border);background:var(--white)}
 .seg.sm button{min-height:40px;padding:0 18px}
 .seg.sm button.on{background:var(--text);color:#fff}
@@ -723,10 +740,6 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 @media(max-width:760px){.daystrip{margin-bottom:12px}}
 
 /* AI */
-.ai{position:relative}
-.ai:not(.has) .ai-head{display:none}
-.ai-head{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px 0 0}
-.ai-head img{width:22px;height:22px;margin:0;animation:none}
 .hello{position:relative;padding:48px 0 10px;overflow:visible}
 .hello .wmk{position:absolute;left:50%;top:-40px;width:min(560px,120%);transform:translateX(-50%);opacity:.035;pointer-events:none;z-index:-1}
 .hello .hs{width:44px;height:44px;margin:0 auto 18px;animation:sway 6s ease-in-out infinite}
@@ -1006,8 +1019,6 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:1180px){.planner2{grid-template-columns:1fr;gap:12px}.p-right{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));column-gap:32px}.rs-block:first-child{padding-top:20px;border-top:1px solid var(--hair)}}
 @media(max-width:760px){.p-top{margin-bottom:16px}.p-nav{gap:14px;justify-content:space-between}.p-nav .btn-primary{width:auto}.p-range{flex:0}.p-brand h1{font-size:1.9rem}}
 
-/* ---------- MOTION AI ---------- */
-.ai{max-width:720px}
 .hello{text-align:left;padding:10vh 0 0;max-width:560px}
 .hello .wmk{display:none}
 .hello .hs{width:22px;height:22px;margin:0 0 18px;animation:none}
@@ -1023,10 +1034,6 @@ body{background:var(--bg);color:var(--text)}
 .hints.minor{margin-top:14px}
 .hints.minor button{font-size:.84rem;color:var(--muted);border-color:transparent}
 .hints.minor button:hover{color:var(--text)}
-.ai:not(.has) .composer{display:none}
-.ai-head{justify-content:flex-start;padding:4px 0 8px;border-bottom:1px solid var(--hair)}
-.ai-head h1{font-size:.72rem;letter-spacing:.16em;font-weight:500;color:var(--muted)}
-.ai-head img{width:16px;height:16px}
 .thread{gap:26px;padding-top:28px}
 .msg.me{background:transparent;padding:0;border-radius:0;color:var(--muted);text-align:right;max-width:75%;font-size:1rem}
 .msg.bot{grid-template-columns:20px 1fr;gap:14px}
@@ -1065,7 +1072,6 @@ body{background:var(--bg);color:var(--text)}
 .sheet{border-radius:16px!important;box-shadow:0 8px 30px rgba(20,20,15,.06)}
 .opt{border-radius:10px!important}
 .next{border-radius:16px!important}
-.ai-nudge,.weeksum,.timeline{box-shadow:none}
 
 
 .p-brand{display:block}
@@ -1075,14 +1081,13 @@ h1.big{font-weight:500;letter-spacing:-.03em}
 .next.empty .no-think span,.dsg .no-think span,.sheet .no-think span{border-color:var(--border)}
 .weeksum .n,.stat .n{font-weight:500}
 .tl .lbl{font-weight:500}
-.ai-nudge b{font-weight:500}
-.weeksum,.timeline,.ai-nudge{border-color:var(--border)}
+.weeksum,.timeline{box-shadow:none}
+.weeksum,.timeline{border-color:var(--border)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .acct-consent{display:flex;gap:9px;align-items:flex-start;font-size:.78rem;line-height:1.5;margin:10px 0 4px;cursor:pointer}
 .acct-consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:currentColor}
-.acct-consent a,.ai-legal a{text-decoration:underline;text-underline-offset:3px}
-.ai-legal{font-size:.72rem;line-height:1.5;opacity:.75;margin:8px 4px 0;text-align:center}
+.acct-consent a{text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -1418,7 +1423,7 @@ let KEY='';
 const keyFor=o=>o.kind==='user'?`motion_planner_user_${o.id}`:`motion_planner_guest_${o.id}`;
 let S;
 const uid=()=>(crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2,10)+Date.now().toString(36));
-const EMPTY=()=>({v:2,user:null,events:[],sessions:[],completions:[],players:[]});
+const EMPTY=()=>({v:2,user:null,events:[],sessions:[],completions:[],players:[],dailies:[],proofs:[]});
 function save(){ if(DEMO) return; try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(window.Sync&&OWNER.kind==='user') Sync.push(); }
 function load(owner){
   OWNER=owner||{kind:'guest',id:guestId()}; KEY=keyFor(OWNER);
@@ -1668,7 +1673,7 @@ function render(){
   $$('[data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===route||(route==='play'&&a.dataset.tab==='scan')));
   $('.sn-profile')?.classList.toggle('on',route==='progress');
   const V={today:vToday,planner:vPlanner,compete:vCompete,scan:vScan,run:el=>{vScan(el);stopCamera();setTimeout(()=>{const t=document.getElementById('tray');t&&t.scrollIntoView({behavior:'smooth',block:'center'})},200)},play:vPlay,progress:vProgress}[route]||vToday;
-  app.innerHTML=''; const w=document.createElement('div'); w.className='view'; app.appendChild(w); V(w);
+  app.innerHTML=''; const w=document.createElement('div'); w.className='view'; app.appendChild(w); V(w); hydrateThumbs(w);
   window.scrollTo({top:0});
 }
 window.addEventListener('hashchange',render);
@@ -2256,16 +2261,16 @@ const XP_CARD=10, XP_SESSION=25, XP_MISSION=15;
 const xpFor=L=>50*L*(L-1);
 function dayStat(ds){
   const c=S.completions.filter(x=>x.date===ds);
-  return {cards:c.length,min:c.reduce((a,x)=>a+(x.seconds||0),0)/60,sessions:S.sessions.filter(s=>s.date===ds&&s.status==='completed').length};
+  return {cards:c.length,min:c.reduce((a,x)=>a+(x.seconds||0),0)/60,sessions:S.sessions.filter(s=>s.date===ds&&s.status==='completed').length,ontime:S.sessions.filter(s=>s.date===ds&&s.status==='completed'&&s.onTime).length};
 }
 function missionsFor(ds){
   let k=[...ds].reduce((a,ch)=>a+ch.charCodeAt(0),0); const pool=MISSION_POOL.slice(), out=[];
   while(out.length<3){ out.push(pool.splice(k%pool.length,1)[0]); k=Math.floor(k/3)+7; }
   return out;
 }
-function dayPoints(ds){ const st=dayStat(ds); let p=st.cards*XP_CARD+st.sessions*XP_SESSION; missionsFor(ds).forEach(m=>{ if(m.test(st)) p+=XP_MISSION; }); return p; }
+function dayPoints(ds){ const st=dayStat(ds); let p=st.cards*XP_CARD+st.sessions*XP_SESSION+st.ontime*XP_SESSION_ONTIME+dailyPts(ds); missionsFor(ds).forEach(m=>{ if(m.test(st)) p+=XP_MISSION; }); return p; }
 function gameStats(){
-  const dates=new Set([...S.completions.map(c=>c.date),...S.sessions.filter(s=>s.status==='completed').map(s=>s.date)]);
+  const dates=new Set([...S.completions.map(c=>c.date),...S.sessions.filter(s=>s.status==='completed').map(s=>s.date),...(S.dailies||[]).map(d=>d.date),...(S.proofs||[]).map(d=>d.date)]);
   const w0=weekStart(new Date()), ws=ymd(w0), we=ymd(addDays(w0,6)), t=todayStr();
   let xp=0, wxp=0; for(const ds of dates){ const p=dayPoints(ds); xp+=p; if(ds>=ws&&ds<=we) wxp+=p; }
   let L=1; while(xpFor(L+1)<=xp) L++;
@@ -2296,11 +2301,133 @@ function gameCardHTML(){
       <div class="gm-streak"><b>${g.streak}</b><span>${g.streak===1?'dag':'dagar'} i rad</span></div></div>
     <p class="gm-mot">${esc(motivation(g))}</p>
     <span class="eyebrow">Dagens uppdrag</span>${missionsHTML(g)}
+    ${dailiesHTML()}
     <div class="gm-goal">${ringSVG(g.wdone/g.goal*100,`${Math.min(g.wdone,g.goal)}/${g.goal}`,'pass i veckan')}<div class="gm-act">${left?`<button class="btn btn-line btn-sm" id="planWeek">Planera veckan</button>`:''}<button class="btn btn-ghost btn-sm" data-go="compete">Tävla med vänner</button></div></div>
   </section>`;
 }
 
-/* ---- schemaläggare: lägg in veckans pass utan AI ---- */
+/* =========================================================
+   DAGENS UTMANINGAR — slumpade hälsoutmaningar med bildbevis, poäng för att vara i tid.
+   Bilderna sparas bara på enheten (IndexedDB). Till kompisar och topplistan går bara poängen.
+   ========================================================= */
+const DAILY_POOL=[
+  {id:'water',t:'Drick ett stort glas vatten',h:'Ta en bild på glaset.'},
+  {id:'fruit',t:'Ät en frukt eller grönsak',h:'Ta en bild på det du äter.'},
+  {id:'walk',t:'Gå en promenad på 10 minuter',h:'Ta en bild på utsikten.'},
+  {id:'outside',t:'Var utomhus i 15 minuter',h:'Ta en bild på var du är.'},
+  {id:'stretch',t:'Sträck ut nacke och axlar i 2 minuter',h:'Ta en bild på platsen där du sträckte dig.'},
+  {id:'stairs',t:'Ta trappan i stället för hissen',h:'Ta en bild på trappan.'},
+  {id:'squat',t:'Gör 20 knäböj',h:'Ta en bild där du är redo att köra.'},
+  {id:'plank',t:'Planka i 30 sekunder',h:'Ta en bild på underlaget du låg på.'},
+  {id:'dance',t:'Dansa till en hel låt',h:'Ta en bild på din spellista.'},
+  {id:'breathe',t:'Andas lugnt i 2 minuter',h:'Ta en bild på platsen där du satt.'},
+  {id:'phone',t:'Lägg undan mobilen i 30 minuter',h:'Ta en bild på vad du gjorde i stället.'},
+  {id:'snack',t:'Ät ett riktigt mellanmål',h:'Ta en bild på mellanmålet.'},
+  {id:'stand',t:'Res dig och rör dig i 3 minuter',h:'Ta en bild på platsen.'},
+  {id:'friend',t:'Gå ut och rör på er tillsammans med en kompis',h:'Ta en bild på vad ni gjorde (fråga först om det är okej).'},
+];
+const XP_DAILY=20, XP_DAILY_ONTIME=10, XP_SESSION_ONTIME=15, XP_PHOTO=5, PHOTO_DAY_MAX=3, DAILY_WINDOW=120;
+const SLOTS=[[540,690],[750,930],[990,1170]]; /* 09:00-11:30, 12:30-15:30, 16:30-19:30 */
+function hash32(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function rng(seed){ return function(){ seed=(seed+0x6D2B79F5)>>>0; let t=seed; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return((t^(t>>>14))>>>0)/4294967296; }; }
+function dailyPlan(ds){
+  const r=rng(hash32(ds+'|'+guestId())), pool=DAILY_POOL.slice(), out=[];
+  SLOTS.forEach((sl,i)=>{ const ch=pool.splice(Math.floor(r()*pool.length),1)[0]; const at=Math.round((sl[0]+r()*(sl[1]-sl[0]))/5)*5; out.push({slot:i,ch:ch.id,t:ch.t,h:ch.h,at}); });
+  return out;
+}
+function dailyState(ds,it){
+  const d=(S.dailies||[]).find(x=>x.date===ds&&x.slot===it.slot);
+  if(d) return {k:'done',d};
+  const t=todayStr(); if(ds<t) return {k:'missed'};
+  const n=nowMin(); if(n<it.at) return {k:'soon'};
+  if(n<it.at+DAILY_WINDOW) return {k:'live',left:it.at+DAILY_WINDOW-n};
+  return {k:'late'};
+}
+const fmtLeft=m=>m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`;
+function dailyPts(ds){ return (S.dailies||[]).filter(x=>x.date===ds).reduce((a,x)=>a+(x.pts||0),0)+Math.min(PHOTO_DAY_MAX,(S.proofs||[]).filter(x=>x.date===ds&&x.kind==='card').length)*XP_PHOTO; }
+
+/* ---- bildlager på enheten ---- */
+let _db=null;
+function photoDB(){ return _db||(_db=new Promise((res,rej)=>{ try{ const q=indexedDB.open('motion_photos',1); q.onupgradeneeded=()=>q.result.createObjectStore('p'); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }catch(e){ rej(e); } })); }
+async function photoPut(id,blob){ const db=await photoDB(); return new Promise((res,rej)=>{ const tx=db.transaction('p','readwrite'); tx.objectStore('p').put(blob,id); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }
+async function photoGet(id){ try{ const db=await photoDB(); return await new Promise((res,rej)=>{ const q=db.transaction('p').objectStore('p').get(id); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }catch(e){ return null; } }
+async function photoClear(){ try{ const db=await photoDB(); await new Promise(res=>{ const tx=db.transaction('p','readwrite'); tx.objectStore('p').clear(); tx.oncomplete=res; tx.onerror=res; }); }catch(e){} }
+function shrink(file,max=960){ return new Promise((res,rej)=>{ const u=URL.createObjectURL(file), im=new Image(); im.onload=()=>{ const k=Math.min(1,max/Math.max(im.width,im.height)), c=document.createElement('canvas'); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?res(b):rej(new Error('bild')),'image/jpeg',.72); }; im.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error('bild')); }; im.src=u; }); }
+async function hydrateThumbs(root){
+  for(const im of $$('img[data-pid]',root)){ const b=await photoGet(im.dataset.pid); if(b){ im.src=URL.createObjectURL(b); im.onload=()=>URL.revokeObjectURL(im.src); } else im.replaceWith(Object.assign(document.createElement('span'),{className:'gm-nopic',textContent:'Bilden finns inte på den här enheten'})); }
+}
+
+/* ---- bildruta: ta bild eller välj bild ---- */
+function snapSheet(opts){ /* {title,hint,btn,onSave(blob)} */
+  openSheet('',sh=>{
+    let blob=null;
+    sh.innerHTML=`<button class="x" aria-label="Stäng" data-close>${IC.x}</button><h3>${esc(opts.title)}</h3><p class="muted">${esc(opts.hint||'')}</p>
+      <label class="btn btn-line gm-pick"><input type="file" accept="image/*" capture="environment" id="snapIn" hidden><span id="snapLbl">Ta bild eller välj bild</span></label>
+      <div class="gm-prev" id="snapPrev" hidden><img alt="Förhandsvisning"></div>
+      <p class="gm-note">Bilden sparas bara på din enhet. Dina vänner ser dina poäng, inte bilden. Fota inte andra personer utan att fråga och undvik att få med ansikten, adresser eller sånt som är privat.</p>
+      <div class="sheet-actions"><button class="btn btn-primary" id="snapOk" disabled>${esc(opts.btn||'Klar')}</button></div>`;
+    const inp=$('#snapIn',sh), ok=$('#snapOk',sh);
+    inp.onchange=async()=>{ const f=inp.files&&inp.files[0]; if(!f) return; try{ blob=await shrink(f); const pv=$('#snapPrev',sh); pv.hidden=false; $('img',pv).src=URL.createObjectURL(blob); $('#snapLbl',sh).textContent='Byt bild'; ok.disabled=false; }catch(e){ toast('Den bilden gick inte att läsa. Välj en annan.'); } };
+    ok.onclick=async()=>{ if(!blob) return; ok.disabled=true; try{ await opts.onSave(blob); closeSheet(); }catch(e){ ok.disabled=false; toast('Det gick inte att spara bilden på den här enheten.'); } };
+  });
+}
+function doChallenge(ds,slot){
+  const it=dailyPlan(ds).find(x=>x.slot===slot); if(!it) return; const st=dailyState(ds,it); if(st.k==='done'||st.k==='soon'||st.k==='missed') return;
+  snapSheet({title:it.t,hint:it.h,btn:`Klart · +${XP_DAILY}${st.k==='live'?` +${XP_DAILY_ONTIME} i tid`:''} poäng`,onSave:async blob=>{
+    const id=uid(); await photoPut(id,blob); const onTime=st.k==='live', pts=XP_DAILY+(onTime?XP_DAILY_ONTIME:0);
+    (S.dailies=S.dailies||[]).push({id,date:ds,slot,ch:it.ch,ts:Date.now(),onTime,pts}); save();
+    toast(onTime?'Klart och i tid':'Klart',`+${pts} poäng`); try{ lbPublish().then(()=>chLoad()).catch(()=>{}); }catch(e){}
+    if(route==='today'||route==='compete') setTimeout(render,0);
+  }});
+}
+function cardPhoto(cardId){
+  const t=todayStr(), used=(S.proofs||[]).filter(x=>x.date===t&&x.kind==='card').length;
+  snapSheet({title:'Bild från passet',hint:used>=PHOTO_DAY_MAX?'Du har redan fått bonuspoäng för tre bilder idag. Bilden sparas ändå i ditt galleri.':`Bonus: +${XP_PHOTO} poäng (max ${PHOTO_DAY_MAX} bilder per dag).`,btn:'Spara bild',onSave:async blob=>{
+    const id=uid(); await photoPut(id,blob); (S.proofs=S.proofs||[]).push({id,date:t,kind:'card',ref:cardId,ts:Date.now()}); save(); toast('Bilden är sparad'); try{ lbPublish().catch(()=>{}); }catch(e){}
+  }});
+}
+function dailiesHTML(ds){
+  ds=ds||todayStr(); const plan=dailyPlan(ds);
+  const rows=plan.map(it=>{ const st=dailyState(ds,it); let ttl, sub, act='';
+    if(st.k==='done'){ ttl=it.t; sub=`Klar${st.d.onTime?' i tid':''} · +${st.d.pts} poäng`; act=`<img class="gm-th" data-pid="${st.d.id}" alt="Din bild">`; }
+    else if(st.k==='soon'){ ttl='Överraskning'; sub=`Dyker upp ${toHM(it.at)}`; }
+    else if(st.k==='live'){ ttl=it.t; sub=`${fmtLeft(st.left)} kvar för bonus i tid`; act=`<button class="btn btn-gold btn-sm" data-dch="${it.slot}">Klar · bild</button>`; }
+    else if(st.k==='late'){ ttl=it.t; sub=`Du hann inte i tid, men den ger ändå ${XP_DAILY} poäng`; act=`<button class="btn btn-line btn-sm" data-dch="${it.slot}">Klar · bild</button>`; }
+    else { ttl=it.t; sub='Missad'; }
+    return `<li class="${st.k}"><span class="gm-ck">${st.k==='done'?'✓':''}</span><div><b>${esc(ttl)}</b><small>${esc(sub)}</small></div>${act}</li>`; }).join('');
+  return `<span class="eyebrow">Dagens utmaningar</span><ul class="gm-dl">${rows}</ul>`;
+}
+function dailySig(){ const ds=todayStr(); return dailyPlan(ds).map(it=>dailyState(ds,it).k).join(','); }
+let _sig=null;
+function dailyTick(){
+  const ds=todayStr(), plan=dailyPlan(ds), sig=plan.map(it=>dailyState(ds,it).k).join(',');
+  if(_sig!==null&&sig!==_sig){ const nowLive=plan.find(it=>dailyState(ds,it).k==='live'&&!(_sig.split(',')[it.slot]==='live')); if(nowLive){ toast('Ny utmaning',nowLive.t); if(route==='today'||route==='compete') render(); } }
+  _sig=sig;
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-dch]'); if(b) doChallenge(todayStr(),+b.dataset.dch); });
+setInterval(()=>{ if(!document.hidden) dailyTick(); },30000); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) dailyTick(); });
+
+/* ---- poängskala och historik ---- */
+function scaleHTML(g){
+  const top=xpFor(8), pos=Math.min(100,g.xp/top*100);
+  const ticks=LEVEL_NAMES.map((n,i)=>{ const L=i+1, x=xpFor(L)/top*100; return `<li style="left:${x}%" class="${g.level>=L?'on':''}"><i></i><b>${L}</b><span>${esc(n)}</span></li>`; }).join('');
+  return `<div class="gm-scale" aria-label="Poängskala"><div class="gm-track"><i style="width:${pos}%"></i><em style="left:${pos}%"></em></div><ul>${ticks}</ul><small>${g.xp} poäng. Nästa nivå vid ${g.next} poäng.</small></div>`;
+}
+function weekBarsHTML(){
+  const w0=weekStart(new Date()), days=[...Array(7)].map((_,i)=>{ const d=addDays(w0,i), ds=ymd(d); return {l:['M','T','O','T','F','L','S'][i],p:dayPoints(ds),today:ds===todayStr(),fut:ds>todayStr()}; });
+  const mx=Math.max(40,...days.map(d=>d.p));
+  return `<div class="gm-bars" aria-label="Poäng per dag">${days.map(d=>`<div class="${d.today?'t':''}"><i style="height:${Math.round(d.p/mx*100)}%"></i><b>${d.fut?'':d.p}</b><span>${d.l}</span></div>`).join('')}</div>`;
+}
+function onTimeWeek(){ const w0=weekStart(new Date()), ws=ymd(w0), we=ymd(addDays(w0,6)); const ss=S.sessions.filter(s=>!s.adhoc&&s.date>=ws&&s.date<=we&&s.date<=todayStr()); const done=ss.filter(s=>s.status==='completed'); return {on:done.filter(s=>s.onTime).length,done:done.length,all:ss.length}; }
+function galleryHTML(){
+  const items=[...(S.dailies||[]).map(x=>({id:x.id,ts:x.ts,t:(DAILY_POOL.find(c=>c.id===x.ch)||{}).t||'Utmaning'})),...(S.proofs||[]).map(x=>({id:x.id,ts:x.ts,t:'Pass'}))].sort((a,b)=>b.ts-a.ts).slice(0,12);
+  if(!items.length) return `<p class="muted">Dina bilder från utmaningar och pass hamnar här. Bara du ser dem.</p>`;
+  return `<div class="gm-gal">${items.map(x=>`<figure><img data-pid="${x.id}" alt="${esc(x.t)}"><figcaption>${esc(x.t)}</figcaption></figure>`).join('')}</div><button class="btn btn-ghost btn-sm" id="phClear">Radera alla bilder från den här enheten</button>`;
+}
+
+setTimeout(dailyTick,1500);
+
+/* ---- schemaläggare: lägg in veckans pass ---- */
 function planWeekSheet(){
   const g=gameStats(); const have=weekSessionCount(); const need=Math.max(1,g.goal-have);
   const seen=new Set(), pick=[];
@@ -2392,20 +2519,24 @@ function vCompete(el){
       <form id="lbJoin" class="gm-form"><input id="lbName" maxlength="20" minlength="2" placeholder="Visningsnamn" value="${esc((c&&c.name)||'')}" required><button class="btn btn-gold btn-sm" type="submit">Gå med</button></form>`;
     else if(LB.state==='error') lb=`<p>Topplistan går inte att nå just nu.</p><button class="btn btn-line btn-sm" id="lbRetry">Försök igen</button>`;
     else if(LB.state!=='ready') lb=`<p>Hämtar topplistan…</p>`;
-    else lb=`<ol class="gm-lb">${LB.rows.map((r,i)=>`<li class="${r.is_me?'me':''}"><span class="rk">${i+1}</span><b>${esc(r.display_name)}${r.is_me?' (du)':''}</b><span>${r.week_points} p</span></li>`).join('')||'<li>Ingen här ännu.</li>'}</ol>
+    else lb=`<ol class="gm-lb">${LB.rows.map((r,i)=>`<li class="${r.is_me?'me':''}" style="--w:${Math.round(r.week_points/Math.max(1,...LB.rows.map(x=>x.week_points))*100)}%"><span class="rk">${i+1}</span><b>${esc(r.display_name)}${r.is_me?' (du)':''}</b><span>${r.week_points} p</span></li>`).join('')||'<li>Ingen här ännu.</li>'}</ol>
       <div class="gm-code"><span>Din vänkod</span><b>${esc(LB.code||'')}</b></div>
       <form id="lbAdd" class="gm-form"><input id="lbCode" maxlength="8" placeholder="Vännens kod" autocapitalize="characters"><button class="btn btn-line btn-sm" type="submit">Lägg till vän</button></form>
       <p class="gm-msg" id="lbMsg" role="status"></p><button class="btn btn-ghost btn-sm" id="lbLeave">Lämna topplistan</button>`;
     el.innerHTML=`<div class="gm-page"><span class="eyebrow">Tävla</span><h1 class="big">Nivå ${g.level}, ${esc(g.title)}</h1>
       <section class="card gm"><div class="gm-top"><div><div class="gm-xp"><i style="width:${g.pct}%"></i></div><small>${g.xp} poäng · ${g.toNext} till nivå ${g.level+1}</small></div><div class="gm-streak"><b>${g.streak}</b><span>${g.streak===1?'dag':'dagar'} i rad</span></div></div><p class="gm-mot">${esc(motivation(g))}</p></section>
-      <section class="card gm"><span class="eyebrow">Dagens uppdrag</span>${missionsHTML(g)}<small>Varje klart kort ger ${XP_CARD} poäng, varje pass ${XP_SESSION}.</small></section>
+      <section class="card gm"><span class="eyebrow">Poängskala</span>${scaleHTML(g)}${weekBarsHTML()}</section>
+      <section class="card gm">${dailiesHTML()}<small>En utmaning ger ${XP_DAILY} poäng, +${XP_DAILY_ONTIME} om du klarar den inom två timmar efter att den dyker upp. Kort ger ${XP_CARD}, ett helt pass ${XP_SESSION} och +${XP_SESSION_ONTIME} om du startar i tid. En bild från passet ger ${XP_PHOTO}.</small></section>
+      <section class="card gm"><span class="eyebrow">Dagens uppdrag</span>${missionsHTML(g)}${(()=>{const o=onTimeWeek();return o.all?`<small>Pass i tid den här veckan: ${o.on} av ${o.all}.</small>`:''})()}</section>
+      <section class="card gm"><span class="eyebrow">Mina bilder</span>${galleryHTML()}</section>
       <section class="card gm"><span class="eyebrow">Veckomål</span><div class="gm-goal">${ringSVG(g.wdone/g.goal*100,`${Math.min(g.wdone,g.goal)}/${g.goal}`,'pass den här veckan')}<div class="gm-act"><div class="gm-act" role="group" aria-label="Pass per vecka">${[2,3,4,5].map(n=>`<button class="btn btn-sm ${n===g.goal?'btn-primary':'btn-line'}" data-goal="${n}" aria-pressed="${n===g.goal}">${n}</button>`).join('')}</div><button class="btn btn-line btn-sm" id="planWeek">Planera veckan</button></div></div></section>
       <section class="card gm"><span class="eyebrow">Topplista · veckans poäng</span>${lb}</section>${signed&&c&&c.on&&LB.state==='ready'?chHTML():''}</div>`;
-    bind(); if(signed&&c&&c.on&&LB.state==='ready') bindChallenges(el,draw);
+    bind(); hydrateThumbs(el); if(signed&&c&&c.on&&LB.state==='ready') bindChallenges(el,draw);
   };
   const bind=()=>{
     $$('[data-goal]',el).forEach(b=>b.onclick=()=>{ S.user.prefs=S.user.prefs||{}; S.user.prefs.perWeek=+b.dataset.goal; save(); draw(); });
     const pw=$('#planWeek',el); if(pw) pw.onclick=planWeekSheet;
+    const pc=$('#phClear',el); if(pc) pc.onclick=async()=>{ if(!confirm('Radera alla bilder från den här enheten? Poängen ligger kvar.')) return; await photoClear(); toast('Bilderna är raderade'); draw(); };
     const j=$('#lbJoin',el); if(j) j.onsubmit=async e=>{ e.preventDefault(); const name=$('#lbName',el).value.trim(); if(name.length<2) return; S.user.lb={on:true,name}; save(); LB.state='idle'; draw(); await lbLoad(); if(route==='compete') draw(); };
     const rt=$('#lbRetry',el); if(rt) rt.onclick=async()=>{ await lbLoad(); if(route==='compete') draw(); };
     const msg=t=>{ const m=$('#lbMsg',el); if(m) m.textContent=t; };
@@ -2716,7 +2847,8 @@ function workout(c){
     o.innerHTML=`<div class="wo-top"><span class="eyebrow">${s2?`${n} av ${s2.count} klara`:'Klart'}</span><span></span></div>
       <div class="wo-mid"><div class="done-mark"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="66" fill="none" stroke-width="1.5"/></svg><img src="${LOGO}" alt=""></div>
       <div class="bigword">${all?'Passet klart.':'Klart.'}</div>${s2?dotsHTML(s2):''}<p class="cue">${all?`${s2.duration} minuter i rörelse. Bra jobbat.`:esc(c.name)+' avklarat.'}</p></div>
-      <div class="wo-bot">${all?`<button class="btn btn-primary" id="fin">AVSLUTA PASSET</button>`:`<button class="btn btn-primary" id="nx">SKANNA NÄSTA KORT</button><button class="btn btn-ghost" id="fin">${s2?'Avsluta passet':'Klar för idag'}</button>`}</div>`;
+      <div class="wo-bot"><button class="btn btn-line" id="snap">LADDA UPP BILD · +${XP_PHOTO} POÄNG</button>${all?`<button class="btn btn-primary" id="fin">AVSLUTA PASSET</button>`:`<button class="btn btn-primary" id="nx">SKANNA NÄSTA KORT</button><button class="btn btn-ghost" id="fin">${s2?'Avsluta passet':'Klar för idag'}</button>`}</div>`;
+    $('#snap',o).onclick=()=>cardPhoto(c.id);
     $('#nx',o)&&($('#nx',o).onclick=()=>{closeOverlay(o);go('scan')});
     $('#fin',o).onclick=()=>{closeOverlay(o);finishSession()};
   }
@@ -2728,6 +2860,7 @@ function record(cardId,seconds){
     if(!s){ s={id:uid(),date:t,start:toHM(nowMin()),duration:0,need:'surprise',count:0,status:'completed',adhoc:true,cards:[]}; S.sessions.push(s); }
     s.count++; s.duration=Math.max(1,Math.round((s.duration*60+seconds)/60));
   }
+  if(!s.adhoc&&s.startedMin==null){ s.startedMin=nowMin(); const b=toMin(s.start); s.onTime=s.date===todayStr()&&b!=null&&s.startedMin>=b-15&&s.startedMin<=b+30; }
   s.cards.push({card_id:cardId,order:s.cards.length+1,completed:true});
   if(!s.adhoc&&s.cards.filter(x=>x.completed).length>=s.count) s.status='completed';
   S.completions.push({card_id:cardId,date:todayStr(),seconds,session_id:s.id}); save();
@@ -2735,7 +2868,7 @@ function record(cardId,seconds){
 function finishSession(){
   const s=activeSession();
   if(s&&s.status!=='completed'){ if(s.cards.length){s.status='completed';s.count=s.cards.length} }
-  ACTIVE=null; save(); go('today'); toast('Bra jobbat');
+  const wasOn=s&&s.onTime; ACTIVE=null; save(); go('today'); if(wasOn) toast('Bra jobbat',`I tid · +${XP_SESSION_ONTIME} poäng`); else toast('Bra jobbat');
   try{ lbPublish().then(()=>chLoad()).catch(()=>{}); }catch(e){}
 }
 
