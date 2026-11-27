@@ -1294,7 +1294,7 @@ const Coach={on:true,v:null,ctx:null,
   beep(f=880,ms=120){ if(!this.on||!this.ctx) return; try{ const o=this.ctx.createOscillator(),g=this.ctx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.value=.12; o.connect(g);g.connect(this.ctx.destination); o.start(); o.stop(this.ctx.currentTime+ms/1000);}catch(e){} }
 };
 const PEP=['Starkt jobbat!','Du är grym!','Fortsätt, du klarar det!','Håll tempot!','Bra form. Glöm inte att andas!','Lite till, du är nästan där!','Så ja, kom igen!','Det här är du bra på!','Snyggt! Känn hur kroppen vaknar.','Starkt. Håll i.'];
-const QUOTES=['Rörelse är medicin.','Små steg varje dag blir stora förändringar.','Du behöver inte vara bäst. Bara börja.','Det svåraste är att komma igång, och det har du redan gjort.','Varje rörelse räknas.','Stark börjar med en repetition till.','Det handlar inte om perfekt. Det handlar om att vara här.','Din framtida jag tackar dig.','Andas in lugn. Andas ut stress.','Gör det för dig själv.','Kroppen kan mer än du tror.','We think. You move.'];
+const QUOTES=['Discipline beats motivation.','The only bad workout is the one that didn\u2019t happen.','Progress, not perfection.','Your future will thank you.','Small steps every day lead to big results.'];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 
 function runPass(){
