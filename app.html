@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#F4F1EA">
 <title>Motion UF</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
@@ -1140,6 +1140,23 @@ h1.big{font-weight:500;letter-spacing:-.03em}
 .acct-consent{display:flex;gap:9px;align-items:flex-start;font-size:.78rem;line-height:1.5;margin:10px 0 4px;cursor:pointer}
 .acct-consent input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:currentColor}
 .acct-consent a{text-decoration:underline;text-underline-offset:3px}
+
+/* DESIGNGRANSKNING: tillgänglighet, touch, nollägen */
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px;border-radius:inherit}
+.field input:focus,.field select:focus,.manual input:focus,.welcome input:focus,.qa input:focus,.gm-form input:focus,.gm-nf input:focus,.gm-nf select:focus{outline:none;border-color:var(--gold-ink);box-shadow:0 0 0 3px rgba(122,92,37,.22)}
+.ob-t:focus{border-bottom-color:var(--gold-ink)}
+.manual input::placeholder,.field input::placeholder,.gm-form input::placeholder,.gm-nf input::placeholder{color:#78746B}
+.hours div{color:#6B6D68!important}
+.next.empty .btn-line{background:var(--white);border-color:var(--gold-ink);color:var(--text)}
+.next.empty .btn-line:hover{background:var(--gold-l)}
+.tv .gm-page{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.p-range .ib,.sn-toggle,.mini-g button{min-width:44px;min-height:44px}
+.tt button{padding:12px 0;min-height:44px}.tips .seg button,.hints button,.tl-btn{min-height:44px}
+.btn-sm{min-height:44px}
+.gm-xp i{background:var(--gold-ink)}
+.tv-lb li:nth-child(3) .rk{color:#171714}
+.badge.locked{opacity:1;border-style:dashed;border-color:var(--gold-ink)}.badge.locked .ic{filter:grayscale(1);opacity:.55}.badge.locked .t:after{content:" · låst";color:var(--gold-ink);font-weight:600}
+.tv-first{font-size:.9rem;color:var(--gold-ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -1724,6 +1741,8 @@ function render(){
   parseRoute(); stopCamera();
   $$('[data-tab]').forEach(a=>a.classList.toggle('on',a.dataset.tab===route||(route==='play'&&a.dataset.tab==='scan')));
   $('.sn-profile')?.classList.toggle('on',route==='progress');
+  $$('[data-tab]').forEach(x=>x.classList.contains('on')?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
+  document.title='Motion UF · '+({today:'Översikt',planner:'Planerare',compete:'Tävla',scan:'Kort',run:'Kort',play:'Kort',progress:'Profil'}[route]||'');
   const V={today:vToday,planner:vPlanner,compete:vCompete,scan:vScan,run:el=>{vScan(el);stopCamera();setTimeout(()=>{const t=document.getElementById('tray');t&&t.scrollIntoView({behavior:'smooth',block:'center'})},200)},play:vPlay,progress:vProgress}[route]||vToday;
   app.innerHTML=''; const w=document.createElement('div'); w.className='view'; app.appendChild(w); V(w); hydrateThumbs(w);
   window.scrollTo({top:0});
@@ -2594,7 +2613,7 @@ function vCompete(el){
       ${ready?chHTML():''}
       <h2 class="tv-sec">Mina framsteg</h2>
       <div class="tv-sum">
-        <div class="tv-box"><small>Poäng totalt</small><div><span class="big3">${g.xp}</span>${g.wxp?`<span class="up">↑ +${g.wxp} i veckan</span>`:''}</div><small>${g.streak} ${g.streak===1?'dag':'dagar'} i rad</small></div>
+        <div class="tv-box"><small>Poäng totalt</small><div><span class="big3">${g.xp}</span>${g.wxp?`<span class="up">↑ +${g.wxp} i veckan</span>`:''}</div><small>${g.streak} ${g.streak===1?'dag':'dagar'} i rad</small>${g.xp===0?'<a class="tv-first" href="#scan">Dra ditt första kort: +10 poäng →</a>':''}</div>
         <div class="tv-box"><small>Veckomål</small><div class="gm-act" style="gap:16px;align-items:center">${ringSVG(g.wdone/Math.max(1,g.goal)*100,Math.round(Math.min(100,g.wdone/Math.max(1,g.goal)*100))+'%','')}<b>${Math.min(g.wdone,g.goal)} / ${g.goal} pass</b></div></div>
         <div class="tv-box"><small>Nivå</small><div><span class="big3">Nivå ${g.level}</span></div><small>${esc(g.title)} · ${g.toNext} poäng till nästa</small><div class="gm-xp"><i style="width:${g.pct}%"></i></div></div>
       </div>
