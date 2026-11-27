@@ -280,12 +280,12 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 .gm-page{max-width:640px;margin:0 auto}
 /* TÄVLA-SIDAN */
 .tv{max-width:1120px;margin:0 auto;padding-bottom:40px}
-.tv-hero{position:relative;border-radius:18px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;color:#fff;background:#171A18}
+.tv-hero{position:relative;border-radius:18px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;color:var(--text);background:var(--bg)}
 .tv-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.tv-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,20,.86) 0%,rgba(18,22,20,.55) 48%,rgba(18,22,20,.05) 100%)}
+.tv-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,245,240,.94) 0%,rgba(247,245,240,.8) 50%,rgba(247,245,240,.55) 100%)}
 .tv-hero>div{position:relative;z-index:1;padding:clamp(22px,4vw,40px)}
 .tv-hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1}
-.tv-hero p{margin:10px 0 18px;font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,.92)}
+.tv-hero p{margin:10px 0 18px;font-size:clamp(1rem,2vw,1.25rem);color:var(--text)}
 .tv-hero .btn,.tv-c .btn{text-decoration:none}.tv-hero .btn{border-radius:999px;padding:0 22px;height:48px;font-weight:700}
 .tv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
 .tv-box{background:var(--white);border:1px solid var(--border-soft);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
@@ -308,10 +308,10 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 .tv-lb b{font-weight:600}.tv-lb em{font-style:normal;font-weight:700}
 .tv-all{margin-top:18px}
 .tv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tv-c{position:relative;border-radius:16px;overflow:hidden;min-height:200px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#171A18}
+.tv-c{position:relative;border-radius:16px;overflow:hidden;min-height:200px;color:var(--text);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:var(--bg)}
 .tv-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tv-c:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,22,20,.9),rgba(18,22,20,.15) 75%)}
-.tv-c>*:not(img){position:relative;z-index:1}.tv-c h3{font-size:1.2rem;font-weight:700}.tv-c p{font-size:.92rem;color:rgba(255,255,255,.88);margin:4px 0 12px}
+.tv-c:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(247,245,240,.95),rgba(247,245,240,.72) 100%)}
+.tv-c>*:not(img){position:relative;z-index:1}.tv-c h3{font-size:1.2rem;font-weight:700}.tv-c p{font-size:.92rem;color:var(--text);margin:4px 0 12px}
 .tv-c .btn{align-self:flex-start;border-radius:999px;padding:0 20px;height:42px;font-weight:700}
 .tv-sec{font-size:1.4rem;font-weight:700;margin:30px 0 4px;letter-spacing:-.01em}
 @media(max-width:900px){.tv-row{grid-template-columns:1fr}.tv-cards{grid-template-columns:1fr}.tv-hero{min-height:200px}}
