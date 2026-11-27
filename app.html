@@ -278,6 +278,44 @@ h2.h{font-size:1.35rem;font-weight:600;letter-spacing:-.01em}
 .gm-ring{display:flex;align-items:center;gap:12px}.gm-ring svg{width:64px;height:64px}.gm-ring b{display:block;font-size:1.15rem}.gm-ring span{font-size:.8rem;opacity:.7}
 .gm-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .gm-page{max-width:640px;margin:0 auto}
+/* TÄVLA-SIDAN */
+.tv{max-width:1120px;margin:0 auto;padding-bottom:40px}
+.tv-hero{position:relative;border-radius:18px;overflow:hidden;min-height:230px;display:flex;align-items:flex-end;color:#fff;background:#171A18}
+.tv-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.tv-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,22,20,.86) 0%,rgba(18,22,20,.55) 48%,rgba(18,22,20,.05) 100%)}
+.tv-hero>div{position:relative;z-index:1;padding:clamp(22px,4vw,40px)}
+.tv-hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:700;letter-spacing:-.03em;line-height:1}
+.tv-hero p{margin:10px 0 18px;font-size:clamp(1rem,2vw,1.25rem);color:rgba(255,255,255,.92)}
+.tv-hero .btn,.tv-c .btn{text-decoration:none}.tv-hero .btn{border-radius:999px;padding:0 22px;height:48px;font-weight:700}
+.tv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.tv-box{background:var(--white);border:1px solid var(--border-soft);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.tv-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;margin-bottom:14px}
+.tv-h svg{width:22px;height:22px;color:var(--gold-ink)}
+.tv-h .tv-tab{margin-left:auto;font-size:.8rem;font-weight:700;background:var(--gold);color:#171A18;border-radius:999px;padding:6px 14px}
+.tv-act{border-radius:14px;background:linear-gradient(135deg,#171A18,#26301f 140%);color:#fff;padding:20px;position:relative;overflow:hidden}
+.tv-act h3{font-size:1.35rem;font-weight:700}.tv-act p{color:rgba(255,255,255,.75);font-size:.95rem;margin-top:2px}
+.tv-act .tv-left{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-weight:600}
+.tv-bar{height:12px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}.tv-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}
+.tv-act small{display:block;margin-top:8px;color:var(--gold-l);font-weight:600}
+.tv-act .btn{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:16px;width:100%;border-radius:999px;height:48px;font-weight:700}
+.tv-lb{list-style:none;display:grid;gap:4px}
+.tv-lb li{display:grid;grid-template-columns:32px 42px 1fr auto;align-items:center;gap:12px;padding:8px 10px;border-radius:12px}
+.tv-lb li.me{background:var(--gold-l)}
+.tv-lb .rk{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:var(--muted)}
+.tv-lb li:nth-child(1) .rk{background:var(--gold);color:#171A18}.tv-lb li:nth-child(2) .rk{background:#cfcfcf;color:#171A18}.tv-lb li:nth-child(3) .rk{background:#c98f5a;color:#fff}
+.tv-lb .av{width:42px;height:42px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.tv-lb li.me .av{background:var(--gold-ink)}
+.tv-lb b{font-weight:600}.tv-lb em{font-style:normal;font-weight:700}
+.tv-all{margin-top:18px}
+.tv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tv-c{position:relative;border-radius:16px;overflow:hidden;min-height:200px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#171A18}
+.tv-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tv-c:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,22,20,.9),rgba(18,22,20,.15) 75%)}
+.tv-c>*:not(img){position:relative;z-index:1}.tv-c h3{font-size:1.2rem;font-weight:700}.tv-c p{font-size:.92rem;color:rgba(255,255,255,.88);margin:4px 0 12px}
+.tv-c .btn{align-self:flex-start;border-radius:999px;padding:0 20px;height:42px;font-weight:700}
+.tv-sec{font-size:1.4rem;font-weight:700;margin:30px 0 4px;letter-spacing:-.01em}
+@media(max-width:900px){.tv-row{grid-template-columns:1fr}.tv-cards{grid-template-columns:1fr}.tv-hero{min-height:200px}}
+
 .gm-lb{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px}
 .gm-lb li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.04)}
 .gm-lb li.me{outline:1.5px solid var(--gold)}
@@ -2519,19 +2557,43 @@ function vCompete(el){
       <form id="lbJoin" class="gm-form"><input id="lbName" maxlength="20" minlength="2" placeholder="Visningsnamn" value="${esc((c&&c.name)||'')}" required><button class="btn btn-gold btn-sm" type="submit">Gå med</button></form>`;
     else if(LB.state==='error') lb=`<p>Topplistan går inte att nå just nu.</p><button class="btn btn-line btn-sm" id="lbRetry">Försök igen</button>`;
     else if(LB.state!=='ready') lb=`<p>Hämtar topplistan…</p>`;
-    else lb=`<ol class="gm-lb">${LB.rows.map((r,i)=>`<li class="${r.is_me?'me':''}" style="--w:${Math.round(r.week_points/Math.max(1,...LB.rows.map(x=>x.week_points))*100)}%"><span class="rk">${i+1}</span><b>${esc(r.display_name)}${r.is_me?' (du)':''}</b><span>${r.week_points} p</span></li>`).join('')||'<li>Ingen här ännu.</li>'}</ol>
+    else lb=`<ol class="tv-lb">${LB.rows.map((r,i)=>`<li class="${r.is_me?'me':''}"><span class="rk">${i+1}</span><span class="av">${esc((r.display_name||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(r.display_name)}${r.is_me?' (du)':''}</b><em>${r.week_points} p</em></li>`).join('')||'<li>Ingen här ännu.</li>'}</ol>
       <div class="gm-code"><span>Din vänkod</span><b>${esc(LB.code||'')}</b></div>
       <form id="lbAdd" class="gm-form"><input id="lbCode" maxlength="8" placeholder="Vännens kod" autocapitalize="characters"><button class="btn btn-line btn-sm" type="submit">Lägg till vän</button></form>
       <p class="gm-msg" id="lbMsg" role="status"></p><button class="btn btn-ghost btn-sm" id="lbLeave">Lämna topplistan</button>`;
-    el.innerHTML=`<div class="gm-page"><span class="eyebrow">Tävla</span><h1 class="big">Nivå ${g.level}, ${esc(g.title)}</h1>
-      <section class="card gm"><div class="gm-top"><div><div class="gm-xp"><i style="width:${g.pct}%"></i></div><small>${g.xp} poäng · ${g.toNext} till nivå ${g.level+1}</small></div><div class="gm-streak"><b>${g.streak}</b><span>${g.streak===1?'dag':'dagar'} i rad</span></div></div><p class="gm-mot">${esc(motivation(g))}</p></section>
+    const dl=7-dow(new Date()), act=Math.min(100,Math.round(g.wdone/Math.max(1,g.goal)*100));
+    const ready=signed&&c&&c.on&&LB.state==='ready';
+    const PRE=[['family','Familjeutmaningen','Dra flest kort tillsammans med familjen.','/images/m/family.jpg','cards',7],['cards','Kortkampen','Vem drar och gör flest kort på en vecka?','/images/m/friends.jpg','cards',7],['streak','Streak-duellen','Vem tränar flest dagar i rad?','/images/m/solo.jpg','streak',14]];
+    el.innerHTML=`<div class="tv">
+      <section class="tv-hero"><img src="/images/m/friends.jpg" alt=""><div><h1>Tävlingar</h1><p>Utmana dig själv och dina vänner!</p><button class="btn btn-gold" id="tvNew">Skapa en ny tävling →</button></div></section>
+      <div class="tv-row">
+        <section class="tv-box"><div class="tv-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8 20h8"/></svg>Aktiv tävling</div>
+          <div class="tv-act"><h3>Veckans träningsutmaning</h3><p>Klara ditt veckomål på ${g.goal} pass.</p>
+            <div class="tv-left">⏱ ${dl} ${dl===1?'dag':'dagar'} kvar</div>
+            <div class="tv-bar"><i style="width:${act}%"></i></div><small>${Math.min(g.wdone,g.goal)} / ${g.goal} pass · ${g.wxp} poäng i veckan</small>
+            <a class="btn btn-gold" href="#planner">Planera ett pass →</a></div></section>
+        <section class="tv-box"><div class="tv-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Topplista<span class="tv-tab">Vecka</span></div>${lb}</section>
+      </div>
+      <h2 class="tv-sec">Utmaningar för alla</h2>
+      <div class="tv-cards tv-all">${PRE.map((p,i)=>`<div class="tv-c"><img src="${p[3]}" alt="" loading="lazy"><h3>${p[1]}</h3><p>${p[2]} ${p[5]} dagar.</p><button class="btn btn-gold btn-sm" data-pre="${i}">Starta →</button></div>`).join('')}</div>
+      <p class="gm-msg" id="chMsgTop" role="status"></p>
+      ${ready?chHTML():''}
+      <h2 class="tv-sec">Mina framsteg</h2>
+      <div class="gm-page" style="margin:0"><section class="card gm"><div class="gm-top"><div><div class="gm-xp"><i style="width:${g.pct}%"></i></div><small>${g.xp} poäng · ${g.toNext} till nivå ${g.level+1}</small></div><div class="gm-streak"><b>${g.streak}</b><span>${g.streak===1?'dag':'dagar'} i rad</span></div></div><p class="gm-mot">${esc(motivation(g))}</p></section>
       <section class="card gm"><span class="eyebrow">Poängskala</span>${scaleHTML(g)}${weekBarsHTML()}</section>
       <section class="card gm">${dailiesHTML()}<small>En utmaning ger ${XP_DAILY} poäng, +${XP_DAILY_ONTIME} om du klarar den inom två timmar efter att den dyker upp. Kort ger ${XP_CARD}, ett helt pass ${XP_SESSION} och +${XP_SESSION_ONTIME} om du startar i tid. En bild från passet ger ${XP_PHOTO}.</small></section>
       <section class="card gm"><span class="eyebrow">Dagens uppdrag</span>${missionsHTML(g)}${(()=>{const o=onTimeWeek();return o.all?`<small>Pass i tid den här veckan: ${o.on} av ${o.all}.</small>`:''})()}</section>
       <section class="card gm"><span class="eyebrow">Mina bilder</span>${galleryHTML()}</section>
       <section class="card gm"><span class="eyebrow">Veckomål</span><div class="gm-goal">${ringSVG(g.wdone/g.goal*100,`${Math.min(g.wdone,g.goal)}/${g.goal}`,'pass den här veckan')}<div class="gm-act"><div class="gm-act" role="group" aria-label="Pass per vecka">${[2,3,4,5].map(n=>`<button class="btn btn-sm ${n===g.goal?'btn-primary':'btn-line'}" data-goal="${n}" aria-pressed="${n===g.goal}">${n}</button>`).join('')}</div><button class="btn btn-line btn-sm" id="planWeek">Planera veckan</button></div></div></section>
-      <section class="card gm"><span class="eyebrow">Topplista · veckans poäng</span>${lb}</section>${signed&&c&&c.on&&LB.state==='ready'?chHTML():''}</div>`;
+      </div></div>`;
+    window.__PRE=PRE;
     bind(); hydrateThumbs(el); if(signed&&c&&c.on&&LB.state==='ready') bindChallenges(el,draw);
+    const tm=t=>{ const m=$('#chMsgTop',el); if(m) m.textContent=t; };
+    const nw=$('#tvNew',el); if(nw) nw.onclick=()=>{ const f=$('#chNew',el)||$('#lbJoin',el)||$('.tv-lb',el); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); const i=f.querySelector('input'); i&&i.focus({preventScroll:true}); } else location.hash='#progress'; };
+    $$('[data-pre]',el).forEach(b=>b.onclick=async()=>{ if(!(signed&&c&&c.on&&LB.state==='ready')){ tm(signed?'Välj ett visningsnamn i topplistan först.':'Logga in först för att starta en utmaning.'); return; }
+      const p=window.__PRE[+b.dataset.pre], d0=new Date();
+      try{ await lbCall('ch_create',{p_title:p[1],p_kind:p[4],p_start:ymd(d0),p_end:ymd(addDays(d0,p[5]-1)),p_goal:null}); await chLoad(); draw(); toast('Utmaningen är igång','Dela koden med dina vänner'); }
+      catch(err){ tm('Det gick inte att starta utmaningen. Försök igen.'); } });
   };
   const bind=()=>{
     $$('[data-goal]',el).forEach(b=>b.onclick=()=>{ S.user.prefs=S.user.prefs||{}; S.user.prefs.perWeek=+b.dataset.goal; save(); draw(); });
