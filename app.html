@@ -1157,6 +1157,14 @@ h1.big{font-weight:500;letter-spacing:-.03em}
 .tv-lb li:nth-child(3) .rk{color:#171714}
 .badge.locked{opacity:1;border-style:dashed;border-color:var(--gold-ink)}.badge.locked .ic{filter:grayscale(1);opacity:.55}.badge.locked .t:after{content:" · låst";color:var(--gold-ink);font-weight:600}
 .tv-first{font-size:.9rem;color:var(--gold-ink);font-weight:700}
+
+/* TÄVLA: förenklad */
+.tv-me,.tv-fr{margin-bottom:16px}.tv-h1{font-size:1.35rem;font-weight:700;margin:0 0 12px}
+.tv-go{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:16px}.tv-go .btn{text-decoration:none;display:inline-flex;align-items:center;height:48px;padding:0 28px;border-radius:999px;font-weight:700}
+.tv-link{font-weight:600;color:var(--gold-ink);text-decoration:underline;text-underline-offset:3px}
+.tv-add{margin-top:18px;padding-top:16px;border-top:1px solid var(--border-soft)}.tv-add p{font-size:.92rem;color:var(--muted);margin:4px 0 0}
+.tv-acct{margin-top:8px}.tv-fr>p:first-of-type{margin-top:0}
+.tv details.tv-more{margin-top:12px}
 </style>
 </head>
 <body>
@@ -2585,54 +2593,41 @@ function vCompete(el){
   const g=gameStats(); const c=lbCfg(); const signed=!!(window.Sync&&Sync.user);
   const draw=()=>{
     let lb='';
-    if(!signed) lb=`<p>Logga in för att tävla med vänner.</p><a class="btn btn-gold btn-sm" href="#progress">Logga in</a>`;
-    else if(!c||!c.on) lb=`<p>Välj ett visningsnamn (inte ditt riktiga namn) för att visas för dina vänner. Du syns bara för dem du själv lägger till.</p>
-      <form id="lbJoin" class="gm-form"><input id="lbName" maxlength="20" minlength="2" placeholder="Visningsnamn" value="${esc((c&&c.name)||'')}" required><button class="btn btn-gold btn-sm" type="submit">Gå med</button></form>`;
-    else if(LB.state==='error') lb=`<p>Topplistan går inte att nå just nu.</p><button class="btn btn-line btn-sm" id="lbRetry">Försök igen</button>`;
-    else if(LB.state!=='ready') lb=`<p>Hämtar topplistan…</p>`;
+    if(!signed) lb=`<p>Lägg till vänner och se varandras poäng.</p><div id="tvAcct" class="tv-acct"></div>`;
+    else if(!c||!c.on) lb=`<p>Välj ett visningsnamn (inte ditt riktiga namn). Du syns bara för dem du själv lägger till.</p>
+      <form id="lbJoin" class="gm-form"><input id="lbName" maxlength="20" minlength="2" placeholder="Visningsnamn" aria-label="Visningsnamn" value="${esc((c&&c.name)||'')}" required><button class="btn btn-gold btn-sm" type="submit">Spara</button></form>`;
+    else if(LB.state==='error') lb=`<p>Vännerna går inte att nå just nu.</p><button class="btn btn-line btn-sm" id="lbRetry">Försök igen</button>`;
+    else if(LB.state!=='ready') lb=`<p>Hämtar…</p>`;
     else lb=`<ol class="tv-lb">${LB.rows.map((r,i)=>`<li class="${r.is_me?'me':''}"><span class="rk">${i+1}</span><span class="av">${esc((r.display_name||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(r.display_name)}${r.is_me?' (du)':''}</b><em>${r.week_points} p</em></li>`).join('')||'<li>Ingen här ännu.</li>'}</ol>
-      <div class="gm-code"><span>Din vänkod</span><b>${esc(LB.code||'')}</b></div>
-      <form id="lbAdd" class="gm-form"><input id="lbCode" maxlength="8" placeholder="Vännens kod" autocapitalize="characters"><button class="btn btn-line btn-sm" type="submit">Lägg till vän</button></form>
-      <p class="gm-msg" id="lbMsg" role="status"></p><button class="btn btn-ghost btn-sm" id="lbLeave">Lämna topplistan</button>`;
+      <div class="tv-add"><b>Lägg till en vän</b><p>Skriv in din väns kod. Eller skicka din kod till vännen så lägger hen till dig.</p>
+      <div class="gm-code"><span>Din kod</span><b>${esc(LB.code||'')}</b><button class="btn btn-line btn-sm" id="lbCopy" type="button">Kopiera</button></div>
+      <form id="lbAdd" class="gm-form"><input id="lbCode" maxlength="8" placeholder="Vännens kod" aria-label="Vännens kod" autocapitalize="characters"><button class="btn btn-gold btn-sm" type="submit">Lägg till</button></form>
+      <p class="gm-msg" id="lbMsg" role="status"></p></div>`;
     const dl=7-dow(new Date()), act=Math.min(100,Math.round(g.wdone/Math.max(1,g.goal)*100));
     const ready=signed&&c&&c.on&&LB.state==='ready';
-    const PRE=[['family','Familjeutmaning','Rör på er tillsammans!','Dra flest kort som familj. 7 dagar.','/images/m/family.jpg','cards',7,'Familjeutmaningen'],['cards','Kortkampen','Vem drar flest kort?','Utmana en vän och se vem som vinner. 7 dagar.','/images/m/friends.jpg','cards',7,'Kortkampen'],['streak','Streak-duellen','Behåll streaken!','Träna varje dag i 14 dagar.','/images/m/solo.jpg','streak',14,'Streak-duellen']];
     el.innerHTML=`<div class="tv">
-      <section class="tv-hero"><img src="/images/m/friends.jpg" alt=""><div><h1>Tävlingar</h1><p>Utmana dig själv och dina vänner!</p><button class="btn btn-gold" id="tvNew">Skapa en ny tävling →</button></div></section>
-      <div class="tv-row">
-        <section class="tv-box"><div class="tv-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M12 13v4M8 20h8"/></svg>Aktiv tävling</div>
-          <div class="tv-act"><div class="tv-top"><div class="tv-trophy">🏆</div><div><h3>Veckans träningsutmaning</h3><p>Klara ditt veckomål på ${g.goal} pass.</p></div></div>
-            <div class="tv-pr" style="margin-top:16px"><div class="tv-bar"><i style="width:${act}%"></i></div><span>${Math.min(g.wdone,g.goal)} / ${g.goal} pass</span></div>
-            <div class="tv-left" style="margin:12px 0 0">⏱ ${dl} ${dl===1?'dag':'dagar'} kvar</div>
-            <a class="btn btn-gold" href="#planner">Planera ett pass →</a></div></section>
-        <section class="tv-box"><div class="tv-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Topplista<span class="tv-tab">Vecka</span></div>${lb}</section>
-      </div>
-      <h2 class="tv-sec">Utmaningar för alla</h2>
-      <div class="tv-cards tv-all">${PRE.map((p,i)=>`<div class="tv-c"><img src="${p[4]}" alt="" loading="lazy"><span class="tv-tag">${p[1]}</span><h3>${p[2]}</h3><p>${p[3]}</p><button class="go" data-pre="${i}">Starta →</button></div>`).join('')}</div>
-      <p class="gm-msg" id="chMsgTop" role="status"></p>
-      ${ready?chHTML():''}
-      <h2 class="tv-sec">Mina framsteg</h2>
-      <div class="tv-sum">
-        <div class="tv-box"><small>Poäng totalt</small><div><span class="big3">${g.xp}</span>${g.wxp?`<span class="up">↑ +${g.wxp} i veckan</span>`:''}</div><small>${g.streak} ${g.streak===1?'dag':'dagar'} i rad</small>${g.xp===0?'<a class="tv-first" href="#scan">Dra ditt första kort: +10 poäng →</a>':''}</div>
-        <div class="tv-box"><small>Veckomål</small><div class="gm-act" style="gap:16px;align-items:center">${ringSVG(g.wdone/Math.max(1,g.goal)*100,Math.round(Math.min(100,g.wdone/Math.max(1,g.goal)*100))+'%','')}<b>${Math.min(g.wdone,g.goal)} / ${g.goal} pass</b></div></div>
-        <div class="tv-box"><small>Nivå</small><div><span class="big3">Nivå ${g.level}</span></div><small>${esc(g.title)} · ${g.toNext} poäng till nästa</small><div class="gm-xp"><i style="width:${g.pct}%"></i></div></div>
-      </div>
+      <section class="tv-box tv-me"><h1 class="tv-h1">Din vecka</h1>
+        <div class="tv-sum">
+          <div class="tv-box"><small>Poäng</small><div><span class="big3">${g.xp}</span>${g.wxp?`<span class="up">↑ +${g.wxp} i veckan</span>`:''}</div><small>${g.streak} ${g.streak===1?'dag':'dagar'} i rad</small></div>
+          <div class="tv-box"><small>Veckomål</small><div class="gm-act" style="gap:16px;align-items:center">${ringSVG(g.wdone/Math.max(1,g.goal)*100,Math.round(Math.min(100,g.wdone/Math.max(1,g.goal)*100))+'%','')}<b>${Math.min(g.wdone,g.goal)} / ${g.goal} pass</b></div><small>${dl} ${dl===1?'dag':'dagar'} kvar</small></div>
+          <div class="tv-box"><small>Nivå</small><div><span class="big3">Nivå ${g.level}</span></div><small>${esc(g.title)} · ${g.toNext} poäng till nästa</small><div class="gm-xp"><i style="width:${g.pct}%"></i></div></div>
+        </div>
+        <div class="tv-go"><a class="btn btn-gold" href="#scan">Träna nu</a><a class="tv-link" href="#planner">Lägg in schema</a></div>
+      </section>
+      <section class="tv-box tv-fr"><h2 class="tv-h1">Träna med vänner</h2>${lb}</section>
+      ${ready?`<details class="tv-more"><summary>Starta en utmaning med vänner</summary>${chHTML()}</details>`:''}
       <details class="tv-more"><summary>Visa mer: poängskala, uppdrag och bilder</summary>
       <div class="gm-page" style="margin:0"><section class="card gm"><div class="gm-top"><div><div class="gm-xp"><i style="width:${g.pct}%"></i></div><small>${g.xp} poäng · ${g.toNext} till nivå ${g.level+1}</small></div><div class="gm-streak"><b>${g.streak}</b><span>${g.streak===1?'dag':'dagar'} i rad</span></div></div><p class="gm-mot">${esc(motivation(g))}</p></section>
       <section class="card gm"><span class="eyebrow">Poängskala</span>${scaleHTML(g)}${weekBarsHTML()}</section>
       <section class="card gm">${dailiesHTML()}<small>En utmaning ger ${XP_DAILY} poäng, +${XP_DAILY_ONTIME} om du klarar den inom två timmar efter att den dyker upp. Kort ger ${XP_CARD}, ett helt pass ${XP_SESSION} och +${XP_SESSION_ONTIME} om du startar i tid. En bild från passet ger ${XP_PHOTO}.</small></section>
       <section class="card gm"><span class="eyebrow">Dagens uppdrag</span>${missionsHTML(g)}${(()=>{const o=onTimeWeek();return o.all?`<small>Pass i tid den här veckan: ${o.on} av ${o.all}.</small>`:''})()}</section>
       <section class="card gm"><span class="eyebrow">Mina bilder</span>${galleryHTML()}</section>
+      ${ready?'<button class="btn btn-ghost btn-sm" id="lbLeave" type="button">Lämna vänlistan</button>':''}
       <section class="card gm"><span class="eyebrow">Veckomål</span><div class="gm-goal">${ringSVG(g.wdone/g.goal*100,`${Math.min(g.wdone,g.goal)}/${g.goal}`,'pass den här veckan')}<div class="gm-act"><div class="gm-act" role="group" aria-label="Pass per vecka">${[2,3,4,5].map(n=>`<button class="btn btn-sm ${n===g.goal?'btn-primary':'btn-line'}" data-goal="${n}" aria-pressed="${n===g.goal}">${n}</button>`).join('')}</div><button class="btn btn-line btn-sm" id="planWeek">Planera veckan</button></div></div></section>
       </div></details></div>`;
-    window.__PRE=PRE;
     bind(); hydrateThumbs(el); if(signed&&c&&c.on&&LB.state==='ready') bindChallenges(el,draw);
-    const tm=t=>{ const m=$('#chMsgTop',el); if(m) m.textContent=t; };
-    const nw=$('#tvNew',el); if(nw) nw.onclick=()=>{ const f=$('#chNew',el)||$('#lbJoin',el)||$('.tv-lb',el); if(f){ f.scrollIntoView({behavior:'smooth',block:'center'}); const i=f.querySelector('input'); i&&i.focus({preventScroll:true}); } else location.hash='#progress'; };
-    $$('[data-pre]',el).forEach(b=>b.onclick=async()=>{ if(!(signed&&c&&c.on&&LB.state==='ready')){ tm(signed?'Välj ett visningsnamn i topplistan först.':'Logga in först för att starta en utmaning.'); return; }
-      const p=window.__PRE[+b.dataset.pre], d0=new Date(); p[1]=p[7];
-      try{ await lbCall('ch_create',{p_title:p[7],p_kind:p[5],p_start:ymd(d0),p_end:ymd(addDays(d0,p[6]-1)),p_goal:null}); await chLoad(); draw(); toast('Utmaningen är igång','Dela koden med dina vänner'); }
-      catch(err){ tm('Det gick inte att starta utmaningen. Försök igen.'); } });
+    const ac=$('#tvAcct',el); if(ac) drawAccount(ac);
+    const cp=$('#lbCopy',el); if(cp) cp.onclick=async()=>{ try{ await navigator.clipboard.writeText(LB.code||''); cp.textContent='Kopierad ✓'; }catch(e){ cp.textContent=LB.code||''; } };
   };
   const bind=()=>{
     $$('[data-goal]',el).forEach(b=>b.onclick=()=>{ S.user.prefs=S.user.prefs||{}; S.user.prefs.perWeek=+b.dataset.goal; save(); draw(); });
