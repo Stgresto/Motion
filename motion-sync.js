@@ -13,12 +13,15 @@ window.Sync=(function(){
     try{ await loadLib(); sb=window.supabase.createClient(C.supabaseUrl,C.supabaseAnonKey,{auth:{persistSession:true,storageKey:'motion_auth'}}); }
     catch(e){ console.warn('Motion sync unavailable',e); failed=true; if(typeof render==='function'&&S&&S.user) render(); return; }
     const {data}=await sb.auth.getSession(); if(data.session) await onUser(data.session.user,false);
+    else { let has=false; try{has=!!localStorage.getItem('motion_auth')}catch(e){}
+      if(!has){ try{localStorage.removeItem('motion_last_user')}catch(e){}
+        if(OWNER.kind==='user'){ load(); setAvatar(); bootRender(); if(!S.user) welcome(); } } }
     sb.auth.onAuthStateChange((ev,ses)=>{ if(ev==='SIGNED_IN'&&ses&&(!user||user.id!==ses.user.id)) onUser(ses.user,true); if(ev==='SIGNED_OUT') onOut(); });
     ready=true; if(typeof render==='function'&&S&&S.user) render();
   }
   async function onUser(u,fresh){
     const guest=OWNER.kind==='guest'?JSON.parse(JSON.stringify(S)):null;
-    user=u; load({kind:'user',id:u.id});
+    user=u; try{localStorage.setItem('motion_last_user',u.id)}catch(e){} if(!(OWNER.kind==='user'&&OWNER.id===u.id)) load({kind:'user',id:u.id});
     try{ await pull(); }catch(e){ console.warn('pull failed',e); }
     if(fresh&&guest&&(guest.events.length||guest.sessions.length)){
       if(confirm('Vill du flytta ditt lokala schema till ditt konto?\n\nDet som redan finns på kontot påverkas inte.')){
@@ -32,7 +35,7 @@ window.Sync=(function(){
     save(); setAvatar(); render();
     if(!S.user.onboarded&&!S.events.length) onboarding();
   }
-  function onOut(){ user=null; lastIds=new Set(); load(); setAvatar(); render(); }
+  function onOut(){ try{localStorage.removeItem('motion_last_user')}catch(e){} user=null; lastIds=new Set(); load(); setAvatar(); render(); }
   async function pull(){
     const ev=await sb.from('planner_events').select('*'); if(ev.error) throw ev.error;
     const st=await sb.from('motion_state').select('data').maybeSingle(); if(st.error) throw st.error;

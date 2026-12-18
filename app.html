@@ -3167,9 +3167,11 @@ function welcome(){
   $('#wf').onsubmit=e=>{e.preventDefault();const n=$('#wn').value.trim();if(!n)return;S.user={name:n,prefLen:10,created_at:new Date().toISOString()};
     save();setAvatar();render();onboarding();setTimeout(()=>w.remove(),60)};
 }
-load();
+let LASTU=null; try{LASTU=localStorage.getItem('motion_last_user')}catch(e){}
+load(LASTU?{kind:'user',id:LASTU}:undefined);   // inloggad förra gången → visa kontot direkt vid omladdning
 if(window.Sync) Sync.init();
-if(!S.user){ S.user={name:'',prefLen:10}; render(); S.user=null; welcome(); } else { setAvatar(); render(); if(!S.user.quiz&&!S.user.onboarded&&!S.events.length) onboarding(); }
+function bootRender(){ if(S.user){render();return} S.user={name:'',prefLen:10}; render(); S.user=null; }
+if(!S.user&&LASTU){ /* väntar på att sessionen återställs */ bootRender(); } else if(!S.user){ S.user={name:'',prefLen:10}; render(); S.user=null; welcome(); } else { setAvatar(); render(); if(!S.user.quiz&&!S.user.onboarded&&!S.events.length) onboarding(); }
 </script>
 </body>
 </html>
